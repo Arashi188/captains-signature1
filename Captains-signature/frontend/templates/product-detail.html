@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Captains-Signature</title>
+    <link rel="stylesheet" href="/frontend/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="/frontend/images/logo.jpg">
+    <style>
+        .breadcrumb {
+            max-width: 1400px;
+            margin: 1rem auto;
+            padding: 0 5%;
+            font-size: 0.9rem;
+            color: var(--gray-medium);
+        }
+        
+        .breadcrumb a {
+            color: var(--gray-medium);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary-color);
+        }
+        
+        .breadcrumb span {
+            margin: 0 0.5rem;
+        }
+        
+        .product-detail-loading {
+            text-align: center;
+            padding: 4rem;
+            color: var(--gray-medium);
+        }
+        
+        .product-not-found {
+            text-align: center;
+            padding: 4rem;
+            color: var(--gray-medium);
+        }
+        
+        .product-not-found i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .product-gallery {
+            position: relative;
+        }
+        
+        .thumbnail-images {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border: 2px solid transparent;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--secondary-color);
+        }
+        
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-meta {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-light);
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--gray-medium);
+        }
+        
+        .product-tabs {
+            margin-top: 4rem;
+            max-width: 1400px;
+            padding: 0 5%;
+        }
+        
+        .tab-headers {
+            display: flex;
+            border-bottom: 1px solid var(--gray-light);
+            margin-bottom: 2rem;
+        }
+        
+        .tab-header {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .tab-header.active {
+            border-bottom-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .specifications-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .specifications-table tr {
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .specifications-table td {
+            padding: 1rem;
+        }
+        
+        .specifications-table td:first-child {
+            font-weight: 600;
+            width: 200px;
+        }
+        
+        .related-products {
+            margin-top: 4rem;
+            padding: 0 5%;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .back-to-shop {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .stock-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .in-stock {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success-color);
+        }
+        
+        .low-stock {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: var(--warning-color);
+        }
+        
+        .out-of-stock {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .size-guide-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .size-guide-link:hover {
+            text-decoration: underline;
+        }
+        
+        .wishlist-btn {
+            background: none;
+            border: 2px solid var(--gray-light);
+            color: var(--gray-medium);
+            padding: 0.75rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-left: 0.5rem;
+        }
+        
+        .wishlist-btn:hover {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+        
+        .wishlist-btn.active {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+        
+        .share-product {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .share-btn {
+            background: none;
+            border: none;
+            color: var(--gray-medium);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.5rem;
+        }
+        
+        .share-btn:hover {
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 1rem;
+            }
+            
+            .main-image {
+                height: 400px;
+            }
+            
+            .tab-headers {
+                flex-wrap: wrap;
+            }
+            
+            .tab-header {
+                flex: 1;
+                text-align: center;
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .specifications-table td:first-child {
+                width: auto;
+            }
+        }
+        
+        .zoom-container {
+            position: relative;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+        
+        .zoom-image {
+            transition: transform 0.3s ease;
+        }
+        
+        .zoom-container:hover .zoom-image {
+            transform: scale(1.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="/frontend/templates/index.html" class="logo">
+                <img src="/frontend/images/logo.jpg" alt="Captains-Signature Logo">
+                <h1>CAPTAINS<span>SIGNATURE</span></h1>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/frontend/templates/index.html">Home</a></li>
+                <li><a href="/frontend/templates/products.html">Shop</a></li>
+                <li><a href="/frontend/templates/products.html?category=Clothing">Clothing</a></li>
+                <li><a href="/frontend/templates/products.html?category=Shoes">Shoes</a></li>
+                <li><a href="/frontend/templates/products.html?category=Accessories">Accessories</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <a href="/frontend/templates/cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="/frontend/templates/index.html">Home</a> <span>/</span>
+        <a href="/frontend/templates/products.html">Shop</a> <span>/</span>
+        <span id="productCategory">Product</span> <span>/</span>
+        <span id="productName">Loading...</span>
+    </div>
+
+    <!-- Product Detail Container -->
+    <div class="product-detail">
+        <div id="productDetailContainer">
+            <div class="product-detail-loading">
+                <div class="loading-spinner"></div>
+                <p>Loading product details...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Tabs -->
+    <div class="product-tabs" id="productTabs" style="display: none;">
+        <div class="tab-headers">
+            <button class="tab-header active" onclick="switchTab('description')">Description</button>
+            <button class="tab-header" onclick="switchTab('specifications')">Specifications</button>
+            <button class="tab-header" onclick="switchTab('shipping')">Shipping & Returns</button>
+            <button class="tab-header" onclick="switchTab('reviews')">Reviews</button>
+        </div>
+        
+        <div class="tab-content active" id="descriptionTab">
+            <h3>Product Description</h3>
+            <div id="productDescription">
+                Loading description...
+            </div>
+        </div>
+        
+        <div class="tab-content" id="specificationsTab">
+            <h3>Product Specifications</h3>
+            <table class="specifications-table" id="specificationsTable">
+                <tbody>
+                    <!-- Will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="tab-content" id="shippingTab">
+            <h3>Shipping Information</h3>
+            <div class="shipping-info">
+                <div class="shipping-item">
+                    <h4><i class="fas fa-shipping-fast"></i> Delivery Options</h4>
+                    <ul>
+                        <li><strong>Standard Delivery:</strong> 3-5 business days (₦1,500 - ₦3,600 depending on state)</li>
+                        <li><strong>Express Delivery:</strong> 1-2 business days (Additional ₦2,000)</li>
+                        <li><strong>Free Delivery:</strong> On orders above ₦50,000</li>
+                    </ul>
+                </div>
+                
+                <div class="shipping-item">
+                    <h4><i class="fas fa-undo"></i> Returns & Exchanges</h4>
+                    <ul>
+                        <li><strong>30-Day Return Policy:</strong> Unworn items in original packaging</li>
+                        <li><strong>Free Returns:</strong> For defective or incorrect items</li>
+                        <li><strong>Exchange:</strong> Size exchanges available within 14 days</li>
+                        <li><strong>Refund Processing:</strong> 5-10 business days after item received</li>
+                    </ul>
+                </div>
+                
+                <div class="shipping-item">
+                    <h4><i class="fas fa-headset"></i> Customer Support</h4>
+                    <p>For any questions about shipping or returns, contact our customer service team:</p>
+                    <ul>
+                        <li><strong>Phone:</strong> +234 812 345 6789</li>
+                        <li><strong>Email:</strong> support@captains-signature.com</li>
+                        <li><strong>Hours:</strong> Monday - Saturday, 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="reviewsTab">
+            <h3>Customer Reviews</h3>
+            <div class="reviews-summary">
+                <div class="average-rating">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="rating-text">4.5 out of 5 stars</div>
+                    <div class="rating-count">Based on 128 reviews</div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="showReviewForm()">
+                    <i class="fas fa-pen"></i> Write a Review
+                </button>
+            </div>
+            
+            <div class="reviews-list">
+                <!-- Sample reviews -->
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <strong>James O.</strong>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-date">2 weeks ago</div>
+                    </div>
+                    <div class="review-title">Excellent Quality!</div>
+                    <div class="review-body">
+                        The material is premium and the fit is perfect. Exactly as described. Will definitely purchase again.
+                    </div>
+                </div>
+                
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <strong>Michael T.</strong>
+                            <div class="review-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="review-date">1 month ago</div>
+                    </div>
+                    <div class="review-title">Perfect Fit</div>
+                    <div class="review-body">
+                        Ordered my usual size and it fits perfectly. The quality is outstanding for the price.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="related-products" id="relatedProducts" style="display: none;">
+        <h2 class="section-title">You May Also Like</h2>
+        <div class="products-grid" id="relatedProductsGrid">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Back to Shop -->
+    <div class="back-to-shop">
+        <a href="/frontend/templates/products.html" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Continue Shopping
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CAPTAINS-SIGNATURE</h3>
+                <p>Premium men's fashion brand offering sophisticated clothing, shoes, and accessories for the modern gentleman.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/frontend/templates/index.html">Home</a></li>
+                    <li><a href="/frontend/templates/products.html">Shop All</a></li>
+                    <li><a href="/frontend/templates/products.html?category=Clothing">Clothing</a></li>
+                    <li><a href="/frontend/templates/products.html?category=Shoes">Shoes</a></li>
+                    <li><a href="/frontend/templates/products.html?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+                <p><i class="fas fa-phone"></i> +234 812 345 6789</p>
+                <p><i class="fas fa-envelope"></i> info@captains-signature.com</p>
+                <p><i class="fas fa-clock"></i> Mon - Sat: 9AM - 6PM</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Captains-Signature. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Review Modal -->
+    <div class="modal" id="reviewModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Write a Review</h3>
+                <button class="modal-close" onclick="hideReviewForm()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label>Your Rating</label>
+                        <div class="rating-input">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                        <input type="hidden" id="ratingValue" value="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Review Title</label>
+                        <input type="text" id="reviewTitle" placeholder="Summarize your experience" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Review</label>
+                        <textarea id="reviewText" rows="5" placeholder="Share your experience with this product..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="reviewerName" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Your Email</label>
+                        <input type="email" id="reviewerEmail" placeholder="Enter your email" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-admin btn-cancel" onclick="hideReviewForm()">Cancel</button>
+                <button class="btn-admin btn-primary" onclick="submitReview()">Submit Review</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/js/main.js"></script>
+    <script>
+        let currentProduct = null;
+        
+        // Load product on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            const productId = window.location.pathname.split('/').pop();
+            if (productId) {
+                await loadProductDetail(productId);
+            } else {
+                showProductNotFound();
+            }
+        });
+        
+        async function loadProductDetail(productId) {
+            try {
+                const response = await fetch(`/api/products/${productId}`);
+                const data = await response.json();
+                
+                if (data.success && data.product) {
+                    currentProduct = data.product;
+                    renderProductDetail(data.product);
+                    loadRelatedProducts(data.product.category, productId);
+                } else {
+                    showProductNotFound();
+                }
+            } catch (error) {
+                console.error('Error loading product:', error);
+                showProductNotFound();
+            }
+        }
+        
+        function renderProductDetail(product) {
+            const container = document.getElementById('productDetailContainer');
+            if (!container) return;
+            
+            // Update breadcrumb
+            document.getElementById('productCategory').textContent = product.category;
+            document.getElementById('productName').textContent = product.name;
+            
+            // Determine stock status
+            let stockStatus = '';
+            let stockClass = '';
+            if (product.stock_quantity > 10) {
+                stockStatus = `In Stock (${product.stock_quantity} available)`;
+                stockClass = 'in-stock';
+            } else if (product.stock_quantity > 0) {
+                stockStatus = `Low Stock (Only ${product.stock_quantity} left)`;
+                stockClass = 'low-stock';
+            } else {
+                stockStatus = 'Out of Stock';
+                stockClass = 'out-of-stock';
+            }
+            
+            // Create size options if available
+            let sizeOptions = '';
+            if (product.size) {
+                const sizes = product.size.split(',');
+                sizeOptions = sizes.map(size => `
+                    <button class="option-btn" data-value="${size.trim()}" onclick="selectOption(this, 'size')">
+                        ${size.trim()}
+                    </button>
+                `).join('');
+            }
+            
+            // Create color options if available
+            let colorOptions = '';
+            if (product.color) {
+                const colors = product.color.split(',');
+                colorOptions = colors.map(color => `
+                    <button class="option-btn" data-value="${color.trim()}" onclick="selectOption(this, 'color')">
+                        ${color.trim()}
+                    </button>
+                `).join('');
+            }
+            
+            container.innerHTML = `
+                <div class="product-detail-grid">
+                    <div class="product-gallery">
+                        <div class="main-image zoom-container">
+                            <img src="${product.image_url || '/images/placeholder-product.jpg'}" 
+                                 alt="${product.name}" 
+                                 class="zoom-image">
+                        </div>
+                        <div class="thumbnail-images">
+                            <!-- Multiple thumbnails if available -->
+                            <div class="thumbnail active" onclick="changeMainImage(this)">
+                                <img src="${product.image_url || '/images/placeholder-product.jpg'}" 
+                                     alt="${product.name}">
+                            </div>
+                            <!-- Additional thumbnails can be added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="product-info-detail">
+                        <h1>${product.name}</h1>
+                        
+                        <div class="product-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-tag"></i>
+                                <span>Category: ${product.category}</span>
+                            </div>
+                            ${product.material ? `
+                                <div class="meta-item">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>Material: ${product.material}</span>
+                                </div>
+                            ` : ''}
+                            <div class="meta-item">
+                                <i class="fas fa-box"></i>
+                                <span>SKU: CS-${product.id.toString().padStart(4, '0')}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="product-price-detail">
+                            ₦${product.discount_price ? product.discount_price.toLocaleString() : product.price.toLocaleString()}
+                            ${product.discount_price ? 
+                                `<span class="original-price" style="font-size: 1rem; color: var(--gray-medium); text-decoration: line-through; margin-left: 10px;">
+                                    ₦${product.price.toLocaleString()}
+                                </span>
+                                <span class="discount" style="color: var(--danger-color); margin-left: 10px;">
+                                    ${Math.round((1 - product.discount_price / product.price) * 100)}% OFF
+                                </span>` : ''}
+                        </div>
+                        
+                        <div class="stock-status ${stockClass}">
+                            <i class="fas ${product.stock_quantity > 0 ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                            ${stockStatus}
+                        </div>
+                        
+                        <div class="product-description">
+                            ${product.description || 'No description available.'}
+                        </div>
+                        
+                        ${sizeOptions ? `
+                            <div class="product-options">
+                                <div class="option-group">
+                                    <label>Size:</label>
+                                    <div class="option-buttons" id="size-options">
+                                        ${sizeOptions}
+                                    </div>
+                                    <a href="#" class="size-guide-link">
+                                        <i class="fas fa-ruler"></i> Size Guide
+                                    </a>
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        ${colorOptions ? `
+                            <div class="option-group">
+                                <label>Color:</label>
+                                <div class="option-buttons" id="color-options">
+                                    ${colorOptions}
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <div class="product-quantity">
+                            <div class="quantity-selector">
+                                <button class="quantity-decrease" onclick="updateQuantity(-1)">-</button>
+                                <input type="number" id="product-quantity" value="1" min="1" max="${product.stock_quantity}">
+                                <button class="quantity-increase" onclick="updateQuantity(1)">+</button>
+                            </div>
+                            <span class="stock-info">Max: ${product.stock_quantity} items</span>
+                        </div>
+                        
+                        <div class="product-actions" style="display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" onclick="addToCart()" ${product.stock_quantity === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-shopping-cart"></i> ${product.stock_quantity === 0 ? 'Out of Stock' : 'Add to Cart'}
+                            </button>
+                            <button class="wishlist-btn" onclick="toggleWishlist()">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="share-product">
+                            <span>Share:</span>
+                            <button class="share-btn" onclick="shareProduct('facebook')">
+                                <i class="fab fa-facebook"></i>
+                            </button>
+                            <button class="share-btn" onclick="shareProduct('twitter')">
+                                <i class="fab fa-twitter"></i>
+                            </button>
+                            <button class="share-btn" onclick="shareProduct('whatsapp')">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                            <button class="share-btn" onclick="shareProduct('copy')">
+                                <i class="fas fa-link"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Show tabs
+            document.getElementById('productTabs').style.display = 'block';
+            
+            // Populate description tab
+            document.getElementById('productDescription').innerHTML = 
+                product.description || '<p>No detailed description available for this product.</p>';
+            
+            // Populate specifications tab
+            populateSpecifications(product);
+            
+            // Initialize zoom
+            initImageZoom();
+        }
+        
+        function populateSpecifications(product) {
+            const table = document.getElementById('specificationsTable');
+            const tbody = table.querySelector('tbody');
+            
+            const specifications = {
+                'Product ID': `CS-${product.id.toString().padStart(4, '0')}`,
+                'Category': product.category,
+                'Subcategory': product.subcategory || 'Not specified',
+                'Material': product.material || 'Not specified',
+                'Color': product.color || 'Not specified',
+                'Size': product.size || 'Not specified',
+                'Weight': 'Standard',
+                'Care Instructions': 'Dry clean recommended',
+                'Origin': 'Imported',
+                'Warranty': '30 days quality guarantee'
+            };
+            
+            tbody.innerHTML = Object.entries(specifications).map(([key, value]) => `
+                <tr>
+                    <td>${key}</td>
+                    <td>${value}</td>
+                </tr>
+            `).join('');
+        }
+        
+        async function loadRelatedProducts(category, excludeId) {
+            try {
+                const response = await fetch(`/api/products?category=${category}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Filter out current product and limit to 4
+                    const related = data.products
+                        .filter(p => p.id !== parseInt(excludeId))
+                        .slice(0, 4);
+                    
+                    if (related.length > 0) {
+                        document.getElementById('relatedProducts').style.display = 'block';
+                        renderRelatedProducts(related);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading related products:', error);
+            }
+        }
+        
+        function renderRelatedProducts(products) {
+            const container = document.getElementById('relatedProductsGrid');
+            if (!container) return;
+            
+            container.innerHTML = products.map(product => `
+                <div class="product-card" data-id="${product.id}">
+                    <div class="product-image">
+                        <img src="${product.image_url || '/images/placeholder-product.jpg'}" 
+                             alt="${product.name}" 
+                             loading="lazy">
+                        ${product.discount_price ? 
+                            `<span class="product-badge">Sale</span>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">
+                            <span class="current-price">
+                                ₦${product.discount_price ? product.discount_price.toLocaleString() : product.price.toLocaleString()}
+                            </span>
+                            ${product.discount_price ? 
+                                `<span class="original-price">₦${product.price.toLocaleString()}</span>` : ''}
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn-add-to-cart" onclick="app.addToCart(${product.id})">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <a href="/product/${product.id}" class="btn-view">
+                                <i class="fas fa-eye"></i> View
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function showProductNotFound() {
+            const container = document.getElementById('productDetailContainer');
+            if (container) {
+                container.innerHTML = `
+                    <div class="product-not-found">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h3>Product Not Found</h3>
+                        <p>The product you're looking for doesn't exist or has been removed.</p>
+                        <a href="/products" class="btn btn-primary" style="margin-top: 1rem;">
+                            Back to Shop
+                        </a>
+                    </div>
+                `;
+            }
+        }
+        
+        function switchTab(tabName) {
+            // Update tab headers
+            document.querySelectorAll('.tab-header').forEach(header => {
+                header.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+        
+        function selectOption(button, type) {
+            // Remove active class from all buttons in the same group
+            const parent = button.parentElement;
+            parent.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            button.classList.add('active');
+            
+            // Store selection
+            if (type === 'size') {
+                window.selectedSize = button.dataset.value;
+            } else if (type === 'color') {
+                window.selectedColor = button.dataset.value;
+            }
+        }
+        
+        function updateQuantity(change) {
+            const input = document.getElementById('product-quantity');
+            if (!input) return;
+            
+            let quantity = parseInt(input.value) + change;
+            const max = parseInt(input.max) || 99;
+            
+            quantity = Math.max(1, Math.min(quantity, max));
+            input.value = quantity;
+        }
+        
+        async function addToCart() {
+            if (!currentProduct) return;
+            
+            const quantity = parseInt(document.getElementById('product-quantity')?.value || 1);
+            const size = window.selectedSize || null;
+            const color = window.selectedColor || null;
+            
+            try {
+                await app.addToCart(currentProduct.id, true);
+                
+                // Reset quantity
+                document.getElementById('product-quantity').value = 1;
+                
+                // Show success message
+                if (window.app && window.app.showToast) {
+                    window.app.showToast('Added to cart!', 'success');
+                }
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+            }
+        }
+        
+        function toggleWishlist() {
+            const btn = document.querySelector('.wishlist-btn');
+            const icon = btn.querySelector('i');
+            
+            if (btn.classList.contains('active')) {
+                btn.classList.remove('active');
+                icon.className = 'far fa-heart';
+                if (window.app && window.app.showToast) {
+                    window.app.showToast('Removed from wishlist', 'info');
+                }
+            } else {
+                btn.classList.add('active');
+                icon.className = 'fas fa-heart';
+                if (window.app && window.app.showToast) {
+                    window.app.showToast('Added to wishlist', 'success');
+                }
+            }
+        }
+        
+        function changeMainImage(thumbnail) {
+            const mainImg = document.querySelector('.main-image img');
+            const thumbImg = thumbnail.querySelector('img');
+            
+            if (mainImg && thumbImg) {
+                mainImg.src = thumbImg.src;
+                
+                // Update active thumbnail
+                document.querySelectorAll('.thumbnail').forEach(thumb => {
+                    thumb.classList.remove('active');
+                });
+                thumbnail.classList.add('active');
+            }
+        }
+        
+        function initImageZoom() {
+            const zoomContainer = document.querySelector('.zoom-container');
+            const zoomImage = document.querySelector('.zoom-image');
+            
+            if (zoomContainer && zoomImage) {
+                zoomContainer.addEventListener('mousemove', (e) => {
+                    const { left, top, width, height } = zoomContainer.getBoundingClientRect();
+                    const x = ((e.clientX - left) / width) * 100;
+                    const y = ((e.clientY - top) / height) * 100;
+                    
+                    zoomImage.style.transformOrigin = `${x}% ${y}%`;
+                    zoomImage.style.transform = 'scale(2)';
+                });
+                
+                zoomContainer.addEventListener('mouseleave', () => {
+                    zoomImage.style.transform = 'scale(1)';
+                });
+            }
+        }
+        
+        function shareProduct(platform) {
+            const url = window.location.href;
+            const title = currentProduct?.name || 'Check out this product';
+            
+            let shareUrl = '';
+            
+            switch(platform) {
+                case 'facebook':
+                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+                    break;
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`;
+                    break;
+                case 'whatsapp':
+                    shareUrl = `https://wa.me/?text=${encodeURIComponent(title + ' ' + url)}`;
+                    break;
+                case 'copy':
+                    navigator.clipboard.writeText(url);
+                    if (window.app && window.app.showToast) {
+                        window.app.showToast('Link copied to clipboard', 'success');
+                    }
+                    return;
+            }
+            
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'width=600,height=400');
+            }
+        }
+        
+        function showReviewForm() {
+            document.getElementById('reviewModal').style.display = 'flex';
+            
+            // Initialize star rating
+            document.querySelectorAll('.rating-input i').forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = parseInt(this.dataset.rating);
+                    setRating(rating);
+                });
+            });
+        }
+        
+        function hideReviewForm() {
+            document.getElementById('reviewModal').style.display = 'none';
+        }
+        
+        function setRating(rating) {
+            document.getElementById('ratingValue').value = rating;
+            
+            document.querySelectorAll('.rating-input i').forEach((star, index) => {
+                if (index < rating) {
+                    star.className = 'fas fa-star';
+                } else {
+                    star.className = 'far fa-star';
+                }
+            });
+        }
+        
+        function submitReview() {
+            const rating = document.getElementById('ratingValue').value;
+            const title = document.getElementById('reviewTitle').value;
+            const text = document.getElementById('reviewText').value;
+            const name = document.getElementById('reviewerName').value;
+            const email = document.getElementById('reviewerEmail').value;
+            
+            if (rating === '0' || !title || !text || !name || !email) {
+                alert('Please fill in all fields and select a rating.');
+                return;
+            }
+            
+            // In a real app, you would send this to your backend
+            console.log('Review submitted:', { rating, title, text, name, email });
+            
+            if (window.app && window.app.showToast) {
+                window.app.showToast('Review submitted successfully!', 'success');
+            }
+            
+            hideReviewForm();
+            
+            // Reset form
+            document.getElementById('reviewForm').reset();
+            setRating(0);
+        }
+        
+        // Handle Enter key for quantity input
+        document.addEventListener('keydown', (e) => {
+            if (e.target.id === 'product-quantity' && e.key === 'Enter') {
+                addToCart();
+            }
+        });
+    </script>
+</body>
+</html>

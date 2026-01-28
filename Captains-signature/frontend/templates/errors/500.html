@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Error - Captains-Signature</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="/images/logo.png">
+    <style>
+        .error-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .error-content {
+            max-width: 600px;
+            padding: 3rem;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .error-icon {
+            font-size: 4rem;
+            color: var(--danger-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .error-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .error-content p {
+            font-size: 1.1rem;
+            color: var(--gray-medium);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .error-code {
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.1);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            user-select: none;
+        }
+        
+        .error-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .technical-info {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            text-align: left;
+            font-family: monospace;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        .technical-info pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .toggle-technical {
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .error-content {
+                padding: 2rem;
+            }
+            
+            .error-content h1 {
+                font-size: 2rem;
+            }
+            
+            .error-icon {
+                font-size: 3rem;
+            }
+            
+            .error-code {
+                font-size: 4rem;
+            }
+            
+            .error-actions {
+                flex-direction: column;
+            }
+            
+            .error-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">
+                <img src="/images/logo.png" alt="Captains-Signature Logo">
+                <h1>CAPTAINS<span>SIGNATURE</span></h1>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products">Shop</a></li>
+                <li><a href="/products?category=Clothing">Clothing</a></li>
+                <li><a href="/products?category=Shoes">Shoes</a></li>
+                <li><a href="/products?category=Accessories">Accessories</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <a href="/cart" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Error Content -->
+    <div class="error-container">
+        <div class="error-code">500</div>
+        
+        <div class="error-content">
+            <div class="error-icon">
+                <i class="fas fa-server"></i>
+            </div>
+            
+            <h1>Internal Server Error</h1>
+            
+            <p>
+                We're experiencing some technical difficulties on our end. 
+                Our team has been notified and is working to fix the issue.
+                Please try again later or contact support if the problem persists.
+            </p>
+            
+            <div class="error-actions">
+                <a href="/" class="btn btn-primary">
+                    <i class="fas fa-home"></i> Go to Homepage
+                </a>
+                <button class="btn btn-outline" onclick="window.location.reload()">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+                <button class="btn btn-outline" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i> Go Back
+                </button>
+            </div>
+            
+            <button class="toggle-technical" onclick="toggleTechnicalInfo()">
+                <i class="fas fa-code"></i> Show Technical Details
+            </button>
+            
+            <div class="technical-info" id="technicalInfo">
+                <pre id="errorDetails">
+Error ID: CS-${Date.now().toString(36).toUpperCase()}
+Timestamp: ${new Date().toISOString()}
+Status: 500 Internal Server Error
+Path: ${window.location.pathname}
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CAPTAINS-SIGNATURE</h3>
+                <p>Premium men's fashion brand offering sophisticated clothing, shoes, and accessories for the modern gentleman.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/products">Shop All</a></li>
+                    <li><a href="/products?category=Clothing">Clothing</a></li>
+                    <li><a href="/products?category=Shoes">Shoes</a></li>
+                    <li><a href="/products?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+                <p><i class="fas fa-phone"></i> +234 812 345 6789</p>
+                <p><i class="fas fa-envelope"></i> info@captains-signature.com</p>
+                <p><i class="fas fa-clock"></i> Mon - Sat: 9AM - 6PM</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Captains-Signature. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Update cart count
+        async function updateCartCount() {
+            try {
+                const response = await fetch('/api/cart');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const count = data.items.reduce((sum, item) => sum + item.quantity, 0);
+                    const cartCountElements = document.querySelectorAll('.cart-count');
+                    
+                    cartCountElements.forEach(element => {
+                        element.textContent = count;
+                        element.style.display = count > 0 ? 'flex' : 'none';
+                    });
+                }
+            } catch (error) {
+                console.error('Error updating cart count:', error);
+            }
+        }
+        
+        // Toggle technical info
+        function toggleTechnicalInfo() {
+            const info = document.getElementById('technicalInfo');
+            const button = document.querySelector('.toggle-technical');
+            
+            if (info.style.display === 'block') {
+                info.style.display = 'none';
+                button.innerHTML = '<i class="fas fa-code"></i> Show Technical Details';
+            } else {
+                info.style.display = 'block';
+                button.innerHTML = '<i class="fas fa-code"></i> Hide Technical Details';
+            }
+        }
+        
+        // Update error details with current info
+        document.getElementById('errorDetails').textContent = 
+`Error ID: CS-${Date.now().toString(36).toUpperCase()}
+Timestamp: ${new Date().toISOString()}
+Status: 500 Internal Server Error
+Path: ${window.location.pathname}
+User Agent: ${navigator.userAgent}
+Platform: ${navigator.platform}`;
+        
+        // Update cart count on page load
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+        
+        // Auto-report error (in a real app, this would send to your error tracking service)
+        setTimeout(() => {
+            console.error('500 Error occurred:', {
+                path: window.location.pathname,
+                timestamp: new Date().toISOString(),
+                errorId: `CS-${Date.now().toString(36).toUpperCase()}`
+            });
+        }, 1000);
+    </script>
+</body>
+</html>

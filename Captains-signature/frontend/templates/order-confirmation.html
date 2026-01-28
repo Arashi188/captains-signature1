@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - Captains-Signature</title>
+    <link rel="stylesheet" href="/frontend/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="/frontend/images/logo.png">
+    <style>
+        .confirmation-header {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05));
+        }
+        
+        .confirmation-header i {
+            font-size: 4rem;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+        
+        .confirmation-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .confirmation-header p {
+            color: var(--gray-medium);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .confirmation-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+        
+        .order-details-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .order-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .info-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray-medium);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .info-group .value {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .order-summary {
+            background: var(--gray-light);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .summary-row.total {
+            border-bottom: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 1rem;
+        }
+        
+        .order-items {
+            margin: 2rem 0;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+        }
+        
+        .item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .item-details h4 {
+            margin-bottom: 0.25rem;
+            font-size: 1.1rem;
+        }
+        
+        .item-details p {
+            color: var(--gray-medium);
+            font-size: 0.9rem;
+        }
+        
+        .item-price {
+            font-weight: 600;
+            color: var(--primary-color);
+            text-align: right;
+            min-width: 100px;
+        }
+        
+        .next-steps {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .next-steps h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .steps-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .step {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .step-content h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .step-content p {
+            color: var(--gray-medium);
+            line-height: 1.6;
+        }
+        
+        .payment-pending {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .payment-pending i {
+            font-size: 2rem;
+            color: var(--warning-color);
+            margin-bottom: 1rem;
+        }
+        
+        .payment-pending h3 {
+            margin-bottom: 0.5rem;
+            color: var(--warning-color);
+        }
+        
+        .payment-pending p {
+            color: var(--gray-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .confirmation-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .whatsapp-notice {
+            background: rgba(37, 211, 102, 0.1);
+            border: 1px solid rgba(37, 211, 102, 0.2);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .whatsapp-notice i {
+            font-size: 2rem;
+            color: #25D366;
+            flex-shrink: 0;
+        }
+        
+        .whatsapp-notice h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .whatsapp-notice p {
+            color: var(--gray-dark);
+            line-height: 1.6;
+        }
+        
+        .loading-confirmation {
+            text-align: center;
+            padding: 4rem;
+            color: var(--gray-medium);
+        }
+        
+        .order-not-found {
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+        
+        .order-not-found i {
+            font-size: 4rem;
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+        }
+        
+        .order-not-found h2 {
+            margin-bottom: 1rem;
+            color: var(--gray-dark);
+        }
+        
+        .order-not-found p {
+            color: var(--gray-medium);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .confirmation-header h1 {
+                font-size: 2rem;
+            }
+            
+            .confirmation-container {
+                padding: 1rem;
+            }
+            
+            .order-details-card,
+            .next-steps {
+                padding: 1.5rem;
+            }
+            
+            .order-info {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .confirmation-actions {
+                flex-direction: column;
+            }
+            
+            .confirmation-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .item-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .item-image {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .item-price {
+                text-align: left;
+                margin-top: 0.5rem;
+            }
+            
+            .whatsapp-notice {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        .order-status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+        }
+        
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-confirmed {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-processing {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .track-order-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .share-order {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-light);
+        }
+        
+        .share-order h4 {
+            margin-bottom: 1rem;
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .share-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gray-light);
+            background: white;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .share-btn:hover {
+            background-color: var(--gray-light);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="/frontend/templates/index.html" class="logo">
+                <img src="/frontend/images/logo.png" alt="Captains-Signature Logo">
+                <h1>CAPTAINS<span>SIGNATURE</span></h1>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/frontend/templates/index.html">Home</a></li>
+                <li><a href="/frontend/templates/products.html">Shop</a></li>
+                <li><a href="/frontend/templates/products.html?category=Clothing">Clothing</a></li>
+                <li><a href="/frontend/templates/products.html?category=Shoes">Shoes</a></li>
+                <li><a href="/frontend/templates/products.html?category=Accessories">Accessories</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <a href="/frontend/templates/cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Confirmation Container -->
+    <div id="confirmationContainer">
+        <div class="loading-confirmation">
+            <div class="loading-spinner"></div>
+            <p>Loading order confirmation...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CAPTAINS-SIGNATURE</h3>
+                <p>Premium men's fashion brand offering sophisticated clothing, shoes, and accessories for the modern gentleman.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/frontend/templates/index.html">Home</a></li>
+                    <li><a href="/frontend/templates/products.html">Shop All</a></li>
+                    <li><a href="/frontend/templates/products.html?category=Clothing">Clothing</a></li>
+                    <li><a href="/frontend/templates/products.html?category=Shoes">Shoes</a></li>
+                    <li><a href="/frontend/templates/products.html?category=Accessories">Accessories</a></li>
+            </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+                <p><i class="fas fa-phone"></i> +234 812 345 6789</p>
+                <p><i class="fas fa-envelope"></i> info@captains-signature.com</p>
+                <p><i class="fas fa-clock"></i> Mon - Sat: 9AM - 6PM</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Captains-Signature. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadOrderConfirmation();
+        });
+        
+        async function loadOrderConfirmation() {
+            const container = document.getElementById('confirmationContainer');
+            
+            try {
+                // Get order number from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const orderNumber = urlParams.get('order');
+                
+                if (!orderNumber) {
+                    showOrderNotFound();
+                    return;
+                }
+                
+                // Fetch order details
+                const response = await fetch(`/api/orders/${orderNumber}/verify`);
+                const data = await response.json();
+                
+                if (data.success && data.order) {
+                    showOrderConfirmation(data.order, data.payment_verified);
+                } else {
+                    showOrderNotFound();
+                }
+                
+            } catch (error) {
+                console.error('Error loading order confirmation:', error);
+                showOrderNotFound();
+            }
+        }
+        
+        function showOrderConfirmation(order, paymentVerified) {
+            const container = document.getElementById('confirmationContainer');
+            
+            // Format date
+            const orderDate = new Date(order.created_at);
+            const formattedDate = orderDate.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            // Determine order status
+            const statusClass = getStatusClass(order.order_status);
+            const statusText = getStatusText(order.order_status);
+            
+            container.innerHTML = `
+                <!-- Confirmation Header -->
+                <div class="confirmation-header">
+                    <i class="fas fa-check-circle"></i>
+                    <h1>Order Confirmed!</h1>
+                    <p>Thank you for your order. We've received your order and will begin processing it soon.</p>
+                    <div style="margin-top: 1rem;">
+                        <span class="order-status-badge ${statusClass}">${statusText}</span>
+                    </div>
+                </div>
+                
+                <!-- Confirmation Container -->
+                <div class="confirmation-container">
+                    <!-- Order Details -->
+                    <div class="order-details-card">
+                        <h2 style="margin-bottom: 1.5rem; color: var(--primary-color);">
+                            Order #${order.order_number}
+                            <span style="font-size: 1rem; color: var(--gray-medium); font-weight: normal; margin-left: 1rem;">
+                                Placed on ${formattedDate}
+                            </span>
+                        </h2>
+                        
+                        <!-- Order Info -->
+                        <div class="order-info">
+                            <div class="info-section">
+                                <div class="info-group">
+                                    <label>Customer Information</label>
+                                    <div class="value">${order.customer_name}</div>
+                                    <div style="color: var(--gray-medium); margin-top: 0.25rem;">
+                                        ${order.customer_phone}
+                                        ${order.customer_email ? `<br>${order.customer_email}` : ''}
+                                    </div>
+                                </div>
+                                
+                                <div class="info-group">
+                                    <label>Payment Method</label>
+                                    <div class="value" style="display: flex; align-items: center; gap: 0.5rem;">
+                                        ${order.payment_method === 'online' ? 
+                                            `<i class="fas fa-credit-card"></i> Pay Before Delivery` : 
+                                            `<i class="fas fa-money-bill-wave"></i> Pay on Delivery`}
+                                    </div>
+                                    <div style="color: var(--gray-medium); margin-top: 0.25rem;">
+                                        ${order.is_paid ? 
+                                            `<span style="color: var(--success-color); font-weight: 600;">✓ Payment Completed</span>` : 
+                                            `<span style="color: var(--warning-color);">Payment ${order.payment_status}</span>`}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-section">
+                                <div class="info-group">
+                                    <label>Shipping Address</label>
+                                    <div class="value">${order.customer_address}</div>
+                                    <div style="color: var(--gray-medium); margin-top: 0.25rem;">
+                                        ${order.customer_city ? `${order.customer_city}, ` : ''}${order.customer_state}
+                                    </div>
+                                </div>
+                                
+                                <div class="info-group">
+                                    <label>Delivery Status</label>
+                                    <div class="value">${getDeliveryStatusText(order.delivery_status)}</div>
+                                    ${order.order_status === 'processing' ? `
+                                        <a href="#" class="track-order-btn">
+                                            <i class="fas fa-shipping-fast"></i> Track Your Order
+                                        </a>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- WhatsApp Notice -->
+                        <div class="whatsapp-notice">
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <h4>WhatsApp Notification Sent</h4>
+                                <p>
+                                    Our admin has been notified of your order via WhatsApp. 
+                                    You may receive a confirmation call from ${order.customer_phone} 
+                                    to verify your order details.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Order Summary -->
+                        <div class="order-summary">
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary-color);">Order Summary</h3>
+                            
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span>₦${parseFloat(order.subtotal).toLocaleString()}</span>
+                            </div>
+                            
+                            <div class="summary-row">
+                                <span>Delivery Fee</span>
+                                <span>₦${parseFloat(order.delivery_fee).toLocaleString()}</span>
+                            </div>
+                            
+                            ${order.delivery_fee == 0 ? `
+                                <div class="summary-row" style="color: var(--success-color); font-weight: 600;">
+                                    <span>Free Delivery Applied</span>
+                                    <span>-₦${order.delivery_fee}</span>
+                                </div>
+                            ` : ''}
+                            
+                            <div class="summary-row total">
+                                <span>Total Amount</span>
+                                <span>₦${parseFloat(order.total_amount).toLocaleString()}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Next Steps -->
+                    <div class="next-steps">
+                        <h3><i class="fas fa-clipboard-list"></i> What Happens Next?</h3>
+                        
+                        <div class="steps-list">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Order Processing</h4>
+                                    <p>
+                                        We're preparing your items for shipment. You'll receive updates on the status of your order.
+                                        ${order.payment_method === 'online' && !order.is_paid ? 
+                                            'Complete your payment to proceed with processing.' : 
+                                            'Expected processing time: 24-48 hours.'}
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Shipping & Delivery</h4>
+                                    <p>
+                                        Your order will be shipped within 3-5 business days. 
+                                        Delivery to ${order.customer_state} typically takes ${getDeliveryEstimate(order.customer_state)}.
+                                        You'll receive tracking information once shipped.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Receive Your Order</h4>
+                                    <p>
+                                        ${order.payment_method === 'delivery' ? 
+                                            'Have your payment ready for our delivery agent.' : 
+                                            'Your order is already paid for.'}
+                                        Inspect your items upon delivery. Contact us within 24 hours if there are any issues.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${order.payment_method === 'online' && !order.is_paid ? `
+                        <!-- Payment Pending Notice -->
+                        <div class="payment-pending">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Payment Pending</h3>
+                            <p>
+                                Your order has been created but payment is still pending. 
+                                Please complete your payment to proceed with order processing.
+                            </p>
+                            <button class="btn btn-primary" onclick="retryPayment('${order.order_number}')">
+                                <i class="fas fa-credit-card"></i> Complete Payment Now
+                            </button>
+                        </div>
+                    ` : ''}
+                    
+                    <!-- Confirmation Actions -->
+                    <div class="confirmation-actions">
+                        <a href="/products" class="btn btn-primary">
+                            <i class="fas fa-shopping-bag"></i> Continue Shopping
+                        </a>
+                        
+                        <a href="/" class="btn btn-outline">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                        
+                        <button class="btn btn-outline" onclick="printOrder()">
+                            <i class="fas fa-print"></i> Print Receipt
+                        </button>
+                    </div>
+                    
+                    <!-- Share Order -->
+                    <div class="share-order">
+                        <h4>Share Your Order</h4>
+                        <div class="share-buttons">
+                            <button class="share-btn" onclick="shareOrder('whatsapp')">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                            <button class="share-btn" onclick="shareOrder('facebook')">
+                                <i class="fab fa-facebook"></i> Facebook
+                            </button>
+                            <button class="share-btn" onclick="shareOrder('twitter')">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </button>
+                            <button class="share-btn" onclick="copyOrderLink()">
+                                <i class="fas fa-link"></i> Copy Link
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Clear cart count
+            updateCartCount(0);
+        }
+        
+        function getStatusClass(status) {
+            switch(status) {
+                case 'pending': return 'status-pending';
+                case 'confirmed': return 'status-confirmed';
+                case 'processing': return 'status-processing';
+                case 'shipped': return 'status-processing';
+                case 'delivered': return 'status-confirmed';
+                default: return 'status-pending';
+            }
+        }
+        
+        function getStatusText(status) {
+            switch(status) {
+                case 'pending': return 'Order Received';
+                case 'confirmed': return 'Order Confirmed';
+                case 'processing': return 'Processing';
+                case 'shipped': return 'Shipped';
+                case 'delivered': return 'Delivered';
+                default: return status;
+            }
+        }
+        
+        function getDeliveryStatusText(status) {
+            switch(status) {
+                case 'pending': return 'Preparing for Shipment';
+                case 'processing': return 'In Transit';
+                case 'shipped': return 'Shipped';
+                case 'delivered': return 'Delivered';
+                default: return status;
+            }
+        }
+        
+        function getDeliveryEstimate(state) {
+            // Estimate delivery times based on state
+            const estimates = {
+                'Lagos': '1-2 days',
+                'Abuja': '2-3 days',
+                'Rivers': '3-4 days',
+                'Kano': '4-5 days',
+                'Other': '3-5 days'
+            };
+            
+            return estimates[state] || estimates['Other'];
+        }
+        
+        function showOrderNotFound() {
+            const container = document.getElementById('confirmationContainer');
+            container.innerHTML = `
+                <div class="order-not-found">
+                    <i class="fas fa-search"></i>
+                    <h2>Order Not Found</h2>
+                    <p>
+                        We couldn't find the order you're looking for. 
+                        The order may have been cancelled, or the order number is incorrect.
+                    </p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="/products" class="btn btn-primary">
+                            <i class="fas fa-shopping-bag"></i> Shop Now
+                        </a>
+                        <a href="/" class="btn btn-outline">
+                            <i class="fas fa-home"></i> Go to Home
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function retryPayment(orderNumber) {
+            // In a real implementation, this would redirect to the payment page
+            // For now, we'll show a message
+            alert(`Please contact customer service to complete payment for order ${orderNumber}`);
+        }
+        
+        function printOrder() {
+            window.print();
+        }
+        
+        function shareOrder(platform) {
+            const orderNumber = new URLSearchParams(window.location.search).get('order');
+            const url = window.location.href;
+            const text = `I just placed an order (#${orderNumber}) on Captains-Signature!`;
+            
+            let shareUrl = '';
+            
+            switch(platform) {
+                case 'whatsapp':
+                    shareUrl = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`;
+                    break;
+                case 'facebook':
+                    shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+                    break;
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+                    break;
+            }
+            
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'width=600,height=400');
+            }
+        }
+        
+        function copyOrderLink() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url)
+                .then(() => {
+                    alert('Order link copied to clipboard!');
+                })
+                .catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+        }
+        
+        function updateCartCount(count) {
+            // Update cart count in header
+            const cartCountElements = document.querySelectorAll('.cart-count');
+            cartCountElements.forEach(element => {
+                element.textContent = count;
+                element.style.display = count > 0 ? 'flex' : 'none';
+            });
+        }
+        
+        // Auto-verify payment if returning from payment gateway
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const reference = urlParams.get('reference');
+            const trxref = urlParams.get('trxref');
+            
+            if (reference || trxref) {
+                // Payment callback - verify payment
+                verifyPaymentCallback();
+            }
+        });
+        
+        async function verifyPaymentCallback() {
+            const orderNumber = new URLSearchParams(window.location.search).get('order');
+            if (!orderNumber) return;
+            
+            try {
+                const response = await fetch(`/api/orders/${orderNumber}/verify`);
+                const data = await response.json();
+                
+                if (data.success && data.payment_verified) {
+                    // Payment verified successfully
+                    console.log('Payment verified successfully');
+                    
+                    // Reload the page to show updated status
+                    setTimeout(() => {
+                        window.location.href = `/order-confirmation?order=${orderNumber}`;
+                    }, 1000);
+                }
+            } catch (error) {
+                console.error('Error verifying payment:', error);
+            }
+        }
+    </script>
+</body>
+</html>

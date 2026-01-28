@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Fees Management - Captains-Signature Admin</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="/images/logo.png">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar will be loaded via JavaScript -->
+        <div id="adminSidebar"></div>
+        
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Delivery Fees Management</h1>
+                <div class="admin-actions">
+                    <button class="btn-admin btn-primary" onclick="admin.showDeliveryFeeModal()">
+                        <i class="fas fa-plus"></i> Add New State
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Delivery Fees Table -->
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>State</th>
+                            <th>Delivery Fee (₦)</th>
+                            <th>Status</th>
+                            <th>Last Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deliveryFeesTableBody">
+                        <!-- Delivery fees will be loaded by JavaScript -->
+                    </tbody>
+                </table>
+                
+                <div class="table-footer">
+                    <div class="table-info" id="deliveryFeesInfo">
+                        Loading delivery fees...
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bulk Update Section -->
+            <div class="bulk-update-section">
+                <h3>Bulk Update</h3>
+                <div class="bulk-update-form">
+                    <div class="form-group">
+                        <label>Update All Fees by Percentage:</label>
+                        <div class="input-group">
+                            <input type="number" id="bulkPercentage" placeholder="Enter percentage" step="0.1">
+                            <select id="bulkOperation">
+                                <option value="increase">Increase</option>
+                                <option value="decrease">Decrease</option>
+                            </select>
+                            <button class="btn-admin btn-primary" onclick="admin.bulkUpdateFees()">
+                                Apply to All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAdminSidebar();
+            admin.loadDeliveryFees();
+        });
+    </script>
+</body>
+</html>

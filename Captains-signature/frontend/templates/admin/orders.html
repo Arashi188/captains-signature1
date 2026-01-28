@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders Management - Captains-Signature Admin</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="/images/logo.png">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar will be loaded via JavaScript -->
+        <div id="adminSidebar"></div>
+        
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>Orders Management</h1>
+                <div class="admin-actions">
+                    <div class="date-filter">
+                        <input type="date" id="startDate" onchange="admin.filterOrders()">
+                        <span>to</span>
+                        <input type="date" id="endDate" onchange="admin.filterOrders()">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Orders Filters -->
+            <div class="filters-container">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-status="" onclick="admin.filterOrdersByStatus('')">
+                        All Orders
+                    </button>
+                    <button class="filter-tab" data-status="pending" onclick="admin.filterOrdersByStatus('pending')">
+                        Pending
+                    </button>
+                    <button class="filter-tab" data-status="processing" onclick="admin.filterOrdersByStatus('processing')">
+                        Processing
+                    </button>
+                    <button class="filter-tab" data-status="shipped" onclick="admin.filterOrdersByStatus('shipped')">
+                        Shipped
+                    </button>
+                    <button class="filter-tab" data-status="delivered" onclick="admin.filterOrdersByStatus('delivered')">
+                        Delivered
+                    </button>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" 
+                           id="orderSearch" 
+                           placeholder="Search orders..." 
+                           oninput="admin.searchOrders(this.value)">
+                </div>
+            </div>
+            
+            <!-- Orders Table -->
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order No.</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Payment</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Orders will be loaded by JavaScript -->
+                    </tbody>
+                </table>
+                
+                <div class="table-footer">
+                    <div class="table-info" id="ordersTableInfo">
+                        Loading orders...
+                    </div>
+                    <div class="pagination" id="ordersPagination">
+                        <!-- Pagination will be loaded by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Order Modal (loaded dynamically) -->
+    
+    <script src="/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAdminSidebar();
+            admin.loadOrders();
+        });
+    </script>
+</body>
+</html>

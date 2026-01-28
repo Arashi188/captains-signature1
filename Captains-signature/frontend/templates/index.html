@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captains-Signature - Premium Men's Fashion</title>
+    <link rel="stylesheet" href="/frontend/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="/frontend/images/logo.jpg">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">
+                <img src="/frontend/images/logo.jpg" alt="Captains-Signature Logo">
+                <h1>CAPTAINS<span>SIGNATURE</span></h1>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/frontend/templates/index.html">Home</a></li>
+                <li><a href="/frontend/templates/products.html">Shop</a></li>
+                <li><a href="/frontend/templates/products.html?category=Clothing">Clothing</a></li>
+                <li><a href="/frontend/templates/products.html?category=Shoes">Shoes</a></li>
+                <li><a href="/frontend/templates/products.html?category=Accessories">Accessories</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <a href="/frontend/templates/cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Video -->
+    <section class="hero">
+        <video autoplay muted loop class="hero-video">
+            <source src="/frontend/images/hero-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <div class="hero-content">
+            <h2>ELEVATE YOUR STYLE</h2>
+            <p>Discover premium men's fashion that combines sophistication with modern elegance. Handcrafted pieces for the distinguished gentleman.</p>
+            <a href="/frontend/templates/products.html" class="btn">Shop Collection</a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <h2 class="section-title">Featured Collections</h2>
+        
+        <div class="products-grid" id="featured-products">
+            <!-- Featured products will be loaded here by JavaScript -->
+        </div>
+        
+        <div class="text-center" style="margin-top: 3rem;">
+            <a href="/frontend/templates/products.html" class="btn btn-primary">View All Products</a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <h2 class="section-title">Shop By Category</h2>
+        
+        <div class="category-grid">
+            <div class="category-card" onclick="window.location.href='/products?category=Clothing'">
+                <img src="/images/category-clothing.jpg" alt="Clothing">
+                <div class="category-overlay">
+                    <h3>Clothing</h3>
+                    <p>Premium shirts, trousers, and more</p>
+                </div>
+            </div>
+            
+            <div class="category-card" onclick="window.location.href='/products?category=Shoes'">
+                <img src="/images/category-shoes.jpg" alt="Shoes">
+                <div class="category-overlay">
+                    <h3>Shoes</h3>
+                    <p>Elegant footwear for every occasion</p>
+                </div>
+            </div>
+            
+            <div class="category-card" onclick="window.location.href='/products?category=Accessories'">
+                <img src="/images/category-accessories.jpg" alt="Accessories">
+                <div class="category-overlay">
+                    <h3>Accessories</h3>
+                    <p>Complete your look with our accessories</p>
+                </div>
+            </div>
+            
+            <div class="category-card" onclick="window.location.href='/products?featured=true'">
+                <img src="/images/category-featured.jpg" alt="Featured">
+                <div class="category-overlay">
+                    <h3>Featured</h3>
+                    <p>Our handpicked selection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features" id="about">
+        <h2 class="section-title">Why Choose Captains-Signature</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-award"></i>
+                <h3>Premium Quality</h3>
+                <p>Handcrafted with the finest materials and attention to detail</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Nationwide Delivery</h3>
+                <p>Fast and reliable delivery across all Nigerian states</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure Shopping</h3>
+                <p>Your transactions are safe with our secure payment system</p>
+            </div>
+            
+            <div class="feature-card">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>Our customer service team is always ready to help</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CAPTAINS-SIGNATURE</h3>
+                <p>Premium men's fashion brand offering sophisticated clothing, shoes, and accessories for the modern gentleman.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/frontend/templates/index.html">Home</a></li>
+                    <li><a href="/frontend/templates/products.html">Shop All</a></li>
+                    <li><a href="/frontend/templates/products.html?category=Clothing">Clothing</a></li>
+                    <li><a href="/frontend/templates/products.html?category=Shoes">Shoes</a></li>
+                    <li><a href="/frontend/templates/products.html?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+                <p><i class="fas fa-phone"></i> +234 812 345 6789</p>
+                <p><i class="fas fa-envelope"></i> info@captains-signature.com</p>
+                <p><i class="fas fa-clock"></i> Mon - Sat: 9AM - 6PM</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Captains-Signature. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="/frontend/js/main.js"></script>
+    <script>
+        // Load featured products on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/products?featured=true&limit=4');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const container = document.getElementById('featured-products');
+                    if (container && data.products.length > 0) {
+                        // Use app's renderProducts method or create a simple render
+                        app.renderProducts(data.products);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading featured products:', error);
+            }
+        });
+    </script>
+</body>
+</html>
